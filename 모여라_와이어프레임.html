@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모여라 — 와이어프레임</title>
+<style>
+  :root{
+    --ink:#1f2430; --sub:#6b7280; --line:#d7dbe3; --bg:#eef1f6;
+    --card:#ffffff; --accent:#4f7cff; --accent-soft:#eaf0ff;
+    --ok:#1fb574; --warn:#f0a500; --chip:#f1f3f8;
+  }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo",sans-serif;}
+  body{margin:0;background:var(--bg);color:var(--ink);padding:28px;}
+  h1{font-size:22px;margin:0 0 4px;}
+  .lead{color:var(--sub);margin:0 0 24px;font-size:14px;}
+  .row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;}
+  .screen{width:300px;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 8px 28px rgba(20,30,60,.08);}
+  .scr-label{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 8px 6px;display:flex;align-items:center;gap:6px;}
+  .scr-num{background:var(--accent);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;}
+  .status{height:30px;background:#fafbff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;color:var(--sub);}
+  .nav{padding:14px 16px 6px;display:flex;align-items:center;justify-content:space-between;}
+  .nav h2{font-size:17px;margin:0;}
+  .nav .ic{color:var(--sub);font-size:18px;}
+  .body{padding:6px 16px 16px;min-height:430px;}
+  .card{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:#fff;}
+  .card.up{border-color:var(--accent);background:var(--accent-soft);}
+  .ttl{font-size:14px;font-weight:700;margin:0 0 4px;}
+  .meta{font-size:12px;color:var(--sub);margin:2px 0;}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .chip{background:var(--chip);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--ink);border:1px solid var(--line);}
+  .chip.sel{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .chip.best{background:#e7f9f0;color:var(--ok);border-color:#b5ead0;font-weight:700;}
+  .avatars{display:flex;margin-top:8px;}
+  .av{width:24px;height:24px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700;}
+  .av:first-child{margin-left:0;}
+  .a1{background:#4f7cff}.a2{background:#f0a500}.a3{background:#1fb574}.a4{background:#e06fae}.a5{background:#8b5cf6}
+  .btn{display:block;text-align:center;background:var(--accent);color:#fff;border-radius:12px;padding:11px;font-size:14px;font-weight:700;margin-top:6px;}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent);}
+  .field{border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--sub);margin-bottom:10px;}
+  .label{font-size:12px;font-weight:700;margin:14px 0 6px;color:var(--ink);}
+  .dday{background:var(--ink);color:#fff;border-radius:14px;padding:14px;text-align:center;margin-bottom:12px;}
+  .dday b{font-size:24px;display:block;}
+  .tabs{display:flex;border-bottom:1px solid var(--line);margin:0 -16px 12px;padding:0 16px;}
+  .tab{padding:9px 12px;font-size:13px;color:var(--sub);border-bottom:2px solid transparent;}
+  .tab.on{color:var(--accent);border-color:var(--accent);font-weight:700;}
+  .line-item{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #f0f2f7;}
+  .settle{background:#e7f9f0;border:1px solid #b5ead0;border-radius:12px;padding:11px;font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+  .settle .who{font-weight:700;}
+  .total{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:10px 0;border-top:2px solid var(--ink);margin-top:4px;}
+  .tabbar{display:flex;border-top:1px solid var(--line);background:#fafbff;}
+  .tb{flex:1;text-align:center;padding:10px 0 12px;font-size:10px;color:var(--sub);}
+  .tb.on{color:var(--accent);font-weight:700;}
+  .tb .d{font-size:16px;display:block;}
+  .past{display:flex;gap:10px;margin-bottom:12px;}
+  .thumb{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#cdd7f5,#e7ecfb);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .note{font-size:11px;color:var(--sub);margin-top:18px;line-height:1.6;}
+  .flow{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:22px;display:inline-block;}
+  .flow b{color:var(--accent);}
+</style>
+</head>
+<body>
+  <h1>모여라 — MVP 와이어프레임</h1>
+  <p class="lead">3~6명 절친 모임 앱 · 약속 잡기 + 정산 중심 · 모바일</p>
+  <div class="flow">화면 흐름: <b>홈</b> → <b>모임 만들기</b> → <b>모임 상세(투표·확정)</b> → <b>정산</b> → <b>지난 모임</b></div>
+
+  <div class="row">
+
+    <!-- 1. 홈 -->
+    <div>
+      <div class="scr-label"><span class="scr-num">1</span> 홈</div>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="nav"><h2>우리 모임</h2><span class="ic">⚙️</span></div>
+        <div class="body">
+          <div class="label">다가오는 모임</div>
+          <div class="card up">
+            <p class="ttl">🍖 4월 한강 고기파티</p>
+            <p class="meta">4/20 (토) 18:00 · 망원한강공원</p>
+            <div class="avatars"><span class="av a1">민</span><span class="av a2">수</span><span class="av a3">지</span><span class="av a4">현</span></div>
+            <p class="meta" style="margin-top:8px;">⏰ D-3 · 4명 참석</p>
+          </div>
+          <div class="label">투표 진행 중</div>
+          <div class="card">
+            <p class="ttl">🎬 영화 보러 가기</p>
+            <p class="meta">날짜 투표 중 · 3/4 응답</p>
+            <div class="chips">
+              <span class="chip best">토 ✓3</span><span class="chip">일 ✓2</span><span class="chip">금 ✓1</span>
+            </div>
+          </div>
+          <a class="btn">+ 새 모임 만들기</a>
+        </div>
+        <div class="tabbar">
+          <div class="tb on"><span class="d">🏠</span>홈</div>
+          <div class="tb"><span class="d">🗓️</span>지난모임</div>
+          <div class="tb"><span class="d">👥</span>멤버</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 모임 만들기 -->
+    <div>
+      <div class="scr-label"><span class="scr-num">2</span> 모임 만들기</div>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="nav"><span class="ic">←</span><h2>새 모임</h2><span class="ic"></span></div>
+        <div class="body">
+          <div class="label">모임 제목</div>
+          <div class="field">🍖 4월 한강 고기파티</div>
+          <div class="label">날짜 후보 (여러 개 OK)</div>
+          <div class="field">＋ 4/20 (토)</div>
+          <div class="field">＋ 4/21 (일)</div>
+          <div class="field" style="color:var(--accent);border-color:var(--accent);">＋ 날짜 추가</div>
+          <div class="label">장소 후보</div>
+          <div class="field">＋ 망원한강공원</div>
+          <div class="field" style="color:var(--accent);border-color:var(--accent);">＋ 장소 추가</div>
+          <div class="label">메모 (선택)</div>
+          <div class="field">돗자리랑 고기는 민지가 준비!</div>
+          <a class="btn">만들고 투표 시작 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 모임 상세 -->
+    <div>
+      <div class="scr-label"><span class="scr-num">3</span> 모임 상세 (투표·확정)</div>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="nav"><span class="ic">←</span><h2>고기파티</h2><span class="ic">⋯</span></div>
+        <div class="body">
+          <div class="tabs"><div class="tab on">투표</div><div class="tab">정보</div><div class="tab">정산</div></div>
+          <div class="label">언제 가능해? (가능한 날 체크)</div>
+          <div class="card">
+            <div class="chips">
+              <span class="chip best">4/20 토 ✓4</span>
+              <span class="chip sel">4/21 일 ✓2</span>
+            </div>
+            <p class="meta" style="margin-top:10px;">👍 4/20이 제일 많이 돼요</p>
+          </div>
+          <div class="label">어디서?</div>
+          <div class="card">
+            <div class="chips">
+              <span class="chip best">망원한강 ✓3</span>
+              <span class="chip">반포한강 ✓1</span>
+            </div>
+          </div>
+          <div class="label">참석</div>
+          <div class="avatars"><span class="av a1">민</span><span class="av a2">수</span><span class="av a3">지</span><span class="av a4">현</span><span class="av a5">+1</span></div>
+          <a class="btn" style="margin-top:14px;">이 날로 확정하기 (방장)</a>
+          <a class="btn ghost">나도 참석!</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 정산 -->
+    <div>
+      <div class="scr-label"><span class="scr-num">4</span> 정산 ⭐</div>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="nav"><span class="ic">←</span><h2>정산</h2><span class="ic">＋</span></div>
+        <div class="body">
+          <div class="label">누가 얼마 냈나</div>
+          <div class="card">
+            <div class="line-item"><span>🥩 고기값 (민지)</span><b>72,000</b></div>
+            <div class="line-item"><span>🍺 술/음료 (수현)</span><b>36,000</b></div>
+            <div class="line-item"><span>🚕 택시 (지우)</span><b>12,000</b></div>
+            <div class="total"><span>총합 / 4명</span><span>120,000원</span></div>
+          </div>
+          <div class="label">이렇게 보내면 끝! (최소 송금)</div>
+          <div class="settle"><span><span class="who">수현</span> → 민지</span><span><b>6,000원</b> ⬜</span></div>
+          <div class="settle"><span><span class="who">지우</span> → 민지</span><span><b>18,000원</b> ⬜</span></div>
+          <div class="settle"><span><span class="who">현우</span> → 민지</span><span><b>30,000원</b> ✅</span></div>
+          <a class="btn">정산 완료 처리</a>
+          <p class="note">💡 1/N = 30,000원씩. 더 낸 사람은 받고, 덜 낸 사람은 보냄. 송금 횟수를 최소로 정리.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 지난 모임 -->
+    <div>
+      <div class="scr-label"><span class="scr-num">5</span> 지난 모임</div>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="nav"><h2>지난 모임</h2><span class="ic">🔍</span></div>
+        <div class="body">
+          <div class="card">
+            <div class="past">
+              <div class="thumb">🍖</div>
+              <div>
+                <p class="ttl">한강 고기파티</p>
+                <p class="meta">4/20 · 5명</p>
+                <p class="meta">정산 완료 · 12만원</p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="past">
+              <div class="thumb">🎂</div>
+              <div>
+                <p class="ttl">민지 생일파티</p>
+                <p class="meta">3/15 · 4명</p>
+                <p class="meta">정산 완료 · 8.4만원</p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="past">
+              <div class="thumb">⛰️</div>
+              <div>
+                <p class="ttl">북한산 등산</p>
+                <p class="meta">2/28 · 3명</p>
+                <p class="meta">정산 없음</p>
+              </div>
+            </div>
+          </div>
+          <p class="note">📌 끝난 모임은 사진 + 정산 요약 카드로 자동 보관.<br>"1년 전 오늘" 회고 알림은 v2 예정.</p>
+        </div>
+        <div class="tabbar">
+          <div class="tb"><span class="d">🏠</span>홈</div>
+          <div class="tb on"><span class="d">🗓️</span>지난모임</div>
+          <div class="tb"><span class="d">👥</span>멤버</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
